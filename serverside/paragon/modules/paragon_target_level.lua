@@ -40,6 +40,13 @@ function OnParagonClientRequestTargetLevel(player, _)
     if not player then
         return false
     end
+    if player.IsPlayerbot and player:IsPlayerbot() then
+        return false
+    end
+    local accountName = player:GetAccountName()
+    if accountName and accountName:sub(1, 6):lower() == "rndbot" then
+        return false
+    end
 
     -- Get the player's current target
     local target = player:GetSelection()

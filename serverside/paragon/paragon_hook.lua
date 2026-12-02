@@ -75,6 +75,20 @@ local function GetPlayerIfExist(guid_low)
 end
 
 ---
+--- Returns true for playerbots, including random bots detected by account prefix.
+---
+local function IsParagonBot(player)
+    if not player then
+        return false
+    end
+    if player.IsPlayerbot and player:IsPlayerbot() then
+        return true
+    end
+    local accountName = player:GetAccountName()
+    return accountName ~= nil and accountName:sub(1, 6):lower() == "rndbot"
+end
+
+---
 --- Applies or removes all paragon statistic modifiers to a player.
 ---
 --- Iterates through all invested statistics and applies/removes bonuses based on
@@ -119,18 +133,23 @@ local function UpdatePlayerStatistics(player, paragon, apply)
             goto continue
         end
 
+        local stat_constant = constant_stat_type[stat_data.value]
+        if stat_constant == nil then
+            goto continue
+        end
+
         -- Apply bonus based on statistic type
         if stat_data.type == "UNIT_MODS" then
-            player:HandleStatFlatModifier(constant_stat_type[stat_data.value], stat_data.application, stat_value, apply)
+            player:HandleStatFlatModifier(stat_constant, stat_data.application, stat_value, apply)
         elseif stat_data.type == "COMBAT_RATING" then
-            player:ApplyRatingMod(constant_stat_type[stat_data.value], stat_value, apply)
+            player:ApplyRatingMod(stat_constant, stat_value, apply)
         elseif stat_data.type == "AURA" then
             if apply then
                 for _ = 1, stat_value do
-                    player:AddAura(constant_stat_type[stat_data.value], player)
+                    player:AddAura(stat_constant, player)
                 end
             else
-                player:RemoveAura(constant_stat_type[stat_data.value])
+                player:RemoveAura(stat_constant)
             end
         end
 
@@ -505,6 +524,9 @@ function Hook.OnPlayerStatLoad(guid_low, paragon)
     if not player then
         return false
     end
+    if IsParagonBot(player) then
+        return false
+    end
 
     -- Trigger Mediator event for post-load processing
     paragon = Mediator.On("OnPlayerStatLoad", {
@@ -535,6 +557,9 @@ end
 ---
 function Hook.OnPlayerLogin(event, player)
     if not player then
+        return
+    end
+    if IsParagonBot(player) then
         return
     end
 
@@ -577,6 +602,9 @@ end
 ---
 function Hook.OnPlayerLogout(event, player)
     if not player then
+        return
+    end
+    if IsParagonBot(player) then
         return
     end
 
@@ -642,6 +670,9 @@ function Hook.OnPlayerKillCreature(event, player, creature)
     if not player or not creature then
         return
     end
+    if IsParagonBot(player) then
+        return
+    end
 
     local paragon = player:GetData("Paragon")
     if not paragon then
@@ -674,6 +705,9 @@ function Hook.OnPlayerAchievementComplete(event, player, achievement)
     if not player or not achievement then
         return
     end
+    if IsParagonBot(player) then
+        return
+    end
 
     local paragon = player:GetData("Paragon")
     if not paragon then
@@ -704,6 +738,9 @@ end
 ---
 function Hook.OnPlayerQuestComplete(event, player, quest)
     if not player or not quest then
+        return
+    end
+    if IsParagonBot(player) then
         return
     end
 
@@ -740,6 +777,9 @@ end
 ---
 function Hook.OnPlayerSkillUpdate(event, player, skill_id, value, max, step, new_value)
     if not player or not skill_id then
+        return
+    end
+    if IsParagonBot(player) then
         return
     end
 
@@ -812,6 +852,9 @@ end
 ---
 function Hook.OnPlayerCommand(event, player, command)
     if not player or not command then
+        return
+    end
+    if IsParagonBot(player) then
         return
     end
 
