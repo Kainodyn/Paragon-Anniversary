@@ -151,7 +151,6 @@ local Locales = {
                 LOOT                    = { name = "Bonus de butin", description = "Augmente vos chances d'obtenir du butin de meilleure qualité." },
                 REPUTATION              = { name = "Bonus de réputation", description = "Augmente les points de réputation gagnés auprès des factions." },
                 EXPERIENCE              = { name = "Bonus d'expérience", description = "Multiplie les points d'expérience gagnés." },
-                COOLDOWN                = { name = "Réduction du temps de recharge", description = "Réduit le temps de recharge de tous vos sorts de 1 % par point." },
                 GOLD                    = { name = "Bonus d'or", description = "Augmente la quantité d'or obtenue des ennemis." },
                 MOVE_SPEED              = { name = "Bonus de vitesse", description = "Augmente votre vitesse de déplacement." },
             }
@@ -294,7 +293,6 @@ local Locales = {
                 LOOT                    = { name = "Loot Bonus", description = "Increases your chances to obtain better quality loot." },
                 REPUTATION              = { name = "Reputation Bonus", description = "Increases reputation points gained with factions." },
                 EXPERIENCE              = { name = "Experience Bonus", description = "Multiplies experience points gained." },
-                COOLDOWN                = { name = "Cooldown Reduction", description = "Reduces the cooldown of all your spells by 1% per point." },
                 GOLD                    = { name = "Gold Bonus", description = "Increases the amount of gold obtained from enemies." },
                 MOVE_SPEED              = { name = "Speed Bonus", description = "Increases your movement speed." },
             }
@@ -419,7 +417,6 @@ local Locales = {
                 LOOT                    = { name = "Beutebonus", description = "Erhöht Ihre Chancen, bessere Beute zu erhalten." },
                 REPUTATION              = { name = "Rufbonus", description = "Erhöht die gewonnenen Rufpunkte bei Fraktionen." },
                 EXPERIENCE              = { name = "Erfahrungsbonus", description = "Multipliziert gewonnene Erfahrungspunkte." },
-                COOLDOWN                = { name = "Abklingzeitverringerung", description = "Verringert die Abklingzeit aller Ihrer Zauber um 1 % pro Punkt." },
                 GOLD                    = { name = "Goldbonus", description = "Erhöht die Menge an Gold, die von Gegnern erhalten wird." },
                 MOVE_SPEED              = { name = "Geschwindigkeitsbonus", description = "Erhöht Ihre Bewegungsgeschwindigkeit." },
             }
@@ -544,7 +541,6 @@ local Locales = {
                 LOOT                    = { name = "Bonus de botín", description = "Aumenta tus posibilidades de obtener botín de mejor calidad." },
                 REPUTATION              = { name = "Bonus de reputación", description = "Aumenta los puntos de reputación ganados con facciones." },
                 EXPERIENCE              = { name = "Bonus de experiencia", description = "Multiplica los puntos de experiencia ganados." },
-                COOLDOWN                = { name = "Reducción de reutilización", description = "Reduce el tiempo de reutilización de todos tus hechizos un 1 % por punto." },
                 GOLD                    = { name = "Bonus de oro", description = "Aumenta la cantidad de oro obtenido de enemigos." },
                 MOVE_SPEED              = { name = "Bonus de velocidad", description = "Aumenta tu velocidad de movimiento." },
             }
@@ -669,7 +665,6 @@ local Locales = {
                 LOOT                    = { name = "Бонус добычи", description = "Увеличивает ваши шансы получить добычу лучшего качества." },
                 REPUTATION              = { name = "Бонус репутации", description = "Увеличивает очки репутации, получаемые от фракций." },
                 EXPERIENCE              = { name = "Бонус опыта", description = "Умножает получаемые очки опыта." },
-                COOLDOWN                = { name = "Сокращение восстановления", description = "Сокращает время восстановления всех ваших заклинаний на 1% за очко." },
                 GOLD                    = { name = "Бонус золота", description = "Увеличивает количество золота, получаемого с врагов." },
                 MOVE_SPEED              = { name = "Бонус скорости", description = "Увеличивает вашу скорость передвижения." },
             }
@@ -794,7 +789,6 @@ local Locales = {
                 LOOT                    = { name = "Bônus de saque", description = "Aumenta suas chances de obter saque de melhor qualidade." },
                 REPUTATION              = { name = "Bônus de reputação", description = "Aumenta os pontos de reputação ganhos com facções." },
                 EXPERIENCE              = { name = "Bônus de experiência", description = "Multiplica os pontos de experiência ganhos." },
-                COOLDOWN                = { name = "Redução de recarga", description = "Reduz o tempo de recarga de todos os seus feitiços em 1% por ponto." },
                 GOLD                    = { name = "Bônus de ouro", description = "Aumenta a quantidade de ouro obtido de inimigos." },
                 MOVE_SPEED              = { name = "Bônus de velocidade", description = "Aumenta sua velocidade de movimento." },
             }
@@ -919,7 +913,6 @@ local Locales = {
                 LOOT                    = { name = "Bonus bottino", description = "Aumenta le tue possibilità di ottenere bottino di qualità migliore." },
                 REPUTATION              = { name = "Bonus reputazione", description = "Aumenta i punti reputazione guadagnati con le fazioni." },
                 EXPERIENCE              = { name = "Bonus esperienza", description = "Moltiplica i punti esperienza guadagnati." },
-                COOLDOWN                = { name = "Riduzione del tempo di recupero", description = "Riduce il tempo di recupero di tutti i tuoi incantesimi dell'1% per punto." },
                 GOLD                    = { name = "Bonus oro", description = "Aumenta la quantità di oro ottenuto dai nemici." },
                 MOVE_SPEED              = { name = "Bonus velocità", description = "Aumenta la tua velocità di movimento." },
             }
@@ -1044,7 +1037,6 @@ local Locales = {
                 LOOT                    = { name = "전리품 보너스", description = "더 좋은 품질의 전리품을 얻을 확률을 증가시킵니다." },
                 REPUTATION              = { name = "평판 보너스", description = "진영에서 얻는 평판 점수를 증가시킵니다." },
                 EXPERIENCE              = { name = "경험치 보너스", description = "획득하는 경험치 점수를 배가시킵니다." },
-                COOLDOWN                = { name = "재사용 대기시간 감소", description = "모든 주문의 재사용 대기시간이 포인트당 1% 감소합니다." },
                 GOLD                    = { name = "골드 보너스", description = "적에게서 얻는 골드량을 증가시킵니다." },
                 MOVE_SPEED              = { name = "속도 보너스", description = "이동 속도를 증가시킵니다." },
             }
@@ -1176,7 +1168,6 @@ local Locales = {
             LOOT                    = { name = "战利品奖励", description = "增加获得更好品质战利品的几率。" },
             REPUTATION              = { name = "声望奖励", description = "增加从阵营获得的声望点数。" },
             EXPERIENCE              = { name = "经验奖励", description = "倍增获得的经验值。" },
-            COOLDOWN                = { name = "冷却缩减", description = "每点使你所有法术的冷却时间缩短1%。" },
             GOLD                    = { name = "金币奖励", description = "增加从敌人身上获得的金币数量。" },
             MOVE_SPEED              = { name = "移速奖励", description = "增加移动速度。" },
         }
@@ -1301,7 +1292,6 @@ local Locales = {
                 LOOT                    = { name = "戰利品獎勵", description = "增加獲得更好品質戰利品的機率。" },
                 REPUTATION              = { name = "聲望獎勵", description = "增加從陣營獲得的聲望點數。" },
                 EXPERIENCE              = { name = "經驗獎勵", description = "倍增獲得的經驗值。" },
-                COOLDOWN                = { name = "冷卻縮減", description = "每點使你所有法術的冷卻時間縮短1%。" },
                 GOLD                    = { name = "金幣獎勵", description = "增加從敵人身上獲得的金幣數量。" },
                 MOVE_SPEED              = { name = "速度獎勵", description = "增加移動速度。" },
             }
