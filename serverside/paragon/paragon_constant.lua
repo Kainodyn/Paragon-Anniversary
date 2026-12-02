@@ -95,7 +95,7 @@ return {
                 END IF;
 
                 IF v_type = 'AURA' THEN
-                    IF v_value NOT IN ('LOOT', 'REPUTATION', 'EXPERIENCE') THEN
+                    IF v_value NOT IN ('LOOT', 'REPUTATION', 'EXPERIENCE', 'COOLDOWN') THEN
                         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Invalid AURA value for this type.';
                     END IF;
                 END IF;
@@ -144,7 +144,7 @@ return {
                 END IF;
 
                 IF v_type = 'AURA' THEN
-                    IF v_value NOT IN ('LOOT', 'REPUTATION', 'EXPERIENCE') THEN
+                    IF v_value NOT IN ('LOOT', 'REPUTATION', 'EXPERIENCE', 'COOLDOWN') THEN
                         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Invalid AURA value for this type.';
                     END IF;
                 END IF;
@@ -384,7 +384,8 @@ return {
         AURA = {
             LOOT                    = 1900000,
             REPUTATION              = 1900001,
-            EXPERIENCE              = 1900002
+            EXPERIENCE              = 1900002,
+            COOLDOWN                = 699500 -- mod-paragon-cooldown (spell_dbc)
         }
     }
 }

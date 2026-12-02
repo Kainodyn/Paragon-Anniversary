@@ -1,0 +1,19 @@
+#
+# mod-paragon-cooldown
+#
+# Client sync for the Paragon "Cooldown Reduction" stat. The reduction is the passive aura from
+# data/sql/world/paragon_cooldown_01_spell.sql (-1 % cooldown per stack); Paragon (ALE) applies one
+# stack per assigned point. This module sends the real remaining cooldown to the client after each
+# cast, so spells the client cannot modify itself (racials, items, flagless spells) are usable early.
+#
+[worldserver]
+
+# ParagonCooldown.Enable
+#        Description: Send corrected cooldowns to players who have the aura.
+#        Default:     1
+ParagonCooldown.Enable = 1
+
+# ParagonCooldown.AuraSpellId
+#        Description: Spell id of the cooldown aura. Must match spell_dbc and paragon_constant.lua.
+#        Default:     699500
+ParagonCooldown.AuraSpellId = 699500
